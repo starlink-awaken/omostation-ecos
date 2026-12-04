@@ -338,31 +338,40 @@ protocol_registry:
   status: active
   value_tier: 1
   version: '2025-03-26'
+  # 2026-12-04 老化审查 (half_life 180d 到期): 协议仍被使用 —— bin/gac/alert-check.py 的
+  # ACTION-ACP-IMPLEMENT、Codex ACP stdio 切换规格 (docs/superpowers/specs/2026-08-14-codex-acp-stdio-cutover-design.md)。
+  # 结论: 仍有效, introduced 刷新为审查日 (本注册表既有做法, 见 2026-06-23/24 那次)。
 - description: Agent Communication Protocol — v2.0 运行时实现中 (DEC-2026-06-06-ACP-A2A)
   half_life_days: 180
   id: ACP
-  introduced: '2026-06-06'
+  introduced: '2026-12-04'
   status: active
   value_tier: 1
   version: '1.0'
+  # 2026-12-04 老化审查 (half_life 180d 到期): 仍被 bin/gac/governance-convergence-lint.py
+  # 列为治理面协议。结论: 仍有效, introduced 刷新为审查日。
 - description: Agent-to-Agent 任务协议— v2.0 运行时实现中 (DEC-2026-06-06-ACP-A2A)
   half_life_days: 180
   id: A2A
-  introduced: '2026-06-06'
+  introduced: '2026-12-04'
   status: active
   value_tier: 2
   version: '1.0'
+  # 2026-12-04 老化审查 (half_life 180d 到期): bos:// URI 方案仍全仓在用 (能力注册/采集/面板)。
+  # 结论: 仍有效, introduced 刷新为审查日。
 - description: '全域 BOS URI 挂载方案 (Phase 33: DEL-006-004 进行中)'
   half_life_days: 180
   id: BOS_URI
-  introduced: '2026-06-06'
+  introduced: '2026-12-04'
   status: active
   value_tier: 2
   version: '0.2'
+  # 2026-12-04 老化审查 (half_life 180d 到期): 本文件格式仍被 bin/gac/check-l0-constraints.py
+  # 与 .github/workflows/ecos-ci.yml 消费。结论: 仍有效, introduced 刷新为审查日。
 - description: L0 协议约束 YAML 格式
   half_life_days: 180
   id: L0_YAML
-  introduced: '2026-06-06'
+  introduced: '2026-12-04'
   status: active
   value_tier: 2
   version: 1.0.0
