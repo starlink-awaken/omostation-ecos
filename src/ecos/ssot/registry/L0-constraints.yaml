@@ -339,28 +339,28 @@ protocol_registry:
   value_tier: 1
   version: '2025-03-26'
 - description: Agent Communication Protocol — v2.0 运行时实现中 (DEC-2026-06-06-ACP-A2A)
-  half_life_days: 180
+  half_life_days: 365  # 2026-12-04 老化审查延长: 实现锚 src/ecos/l0/ssb/{ssb_auth,ssb_client,ssb_dump}.py 活跃维护 (ruff/pyright sweep 持续触及); 与 MCP「活跃使用中」同档
   id: ACP
   introduced: '2026-06-06'
   status: active
   value_tier: 1
   version: '1.0'
 - description: Agent-to-Agent 任务协议— v2.0 运行时实现中 (DEC-2026-06-06-ACP-A2A)
-  half_life_days: 180
+  half_life_days: 365  # 2026-12-04 老化审查延长: 与 ACP 同决策链 (DEC-2026-06-06-ACP-A2A), 共享 l0/ssb 实现锚并活跃维护; X1 swarm 治理面消费中
   id: A2A
   introduced: '2026-06-06'
   status: active
   value_tier: 2
   version: '1.0'
 - description: '全域 BOS URI 挂载方案 (Phase 33: DEL-006-004 进行中)'
-  half_life_days: 180
+  half_life_days: 365  # 2026-12-04 老化审查延长: 全仓 141 个 md 活跃引用 bos:// (ARCHITECTURE.md §4 与 .omo/standards 遍布), 活跃使用中与 MCP 同档
   id: BOS_URI
   introduced: '2026-06-06'
   status: active
   value_tier: 2
   version: '0.2'
 - description: L0 协议约束 YAML 格式
-  half_life_days: 180
+  half_life_days: 365  # 2026-12-04 老化审查延长: 本注册表被 check-l0-constraints.py / gac-local-gate 活跃消费, 每次 gate 运行即活性证明 (X2-C04 自身就是其活性证据)
   id: L0_YAML
   introduced: '2026-06-06'
   status: active
