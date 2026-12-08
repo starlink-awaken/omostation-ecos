@@ -107,8 +107,12 @@ gates:
     description: "ADR-0367 C4: ADR 编号/前端/INDEX 覆盖检查, 阻断性"
   - id: "state-freshness-check"
     command: ["bin/gac/state-freshness-check.py", "--json"]
+    # 只在 strict/CI 跑 (ci_only)。此前同条目还有 ci_skip —— 两 flag 在
+    # `gate_checks()` 里顺序相反、互相抵消 ⇒ CI 实际路径 (CI+strict) 下反而被跳过,
+    # 与注释「CI strict 跑」正好相反 (债 GATE-CI-ONLY-PLUS-CI-SKIP-NEVER-RUNS)。
+    # CI 安全性实证: 5 个受检对象全标 optional (runtime/gitignored), fresh clone
+    # 全缺失 ⇒ 全部 ok=True, rc=0。
     ci_only: true
-    ci_skip: true  # local env 无完整 state 快照, CI strict 跑
   - id: "p74-silent-workflows"
     command:
       - "bin/gac/check-silent-workflows.py"
@@ -128,20 +132,27 @@ gates:
     ci_skip: true  # P74 阶段3: 本机 plist drift gate, CI 无本机 plist → skip (双源与主仓 DEFAULT_POLICY L66-67 一致)
   - id: "gac-consensus-inject-check"
     command: ["bin/gac/gac-consensus-inject.py", "--check"]
+    # 同 state-freshness-check: 摘掉 ci_skip 前是「CI 永不执行」。
+    # CI 安全性实证: 脚本对 KOS DB 缺席有显式降级路径 (打印警告 + 跳过, 不 fail)。
     ci_only: true
-    ci_skip: true  # 本地无共识注入需求, CI strict 跑
   - id: "gac-compute-onboard-check"
     command: ["bin/gac/gac-compute-onboard.py", "--check"]
     broken: true
-    broken_reason: "依赖本地算力服务 (cc-switch/codexbar/litellm/omlxc), 本地不存在 → 超时"
+    # 原理由「依赖本地算力服务 (cc-switch/codexbar/litellm/omlxc), 本地不存在 → 超时」
+    # 已不成立: `--check` 走 `_fast_check()`, 只做路径/CLI 存在性探测且**恒返回 0**
+    # (实测 0.06s)。标记语义从「会超时」纠正为「恒真、不提供信号」; 行为不变
+    # (仍只在 strict 跑)。见债 GATE-FLAG-BROKEN-LIVES-IN-SUBMODULE-POLICY。
+    broken_reason: "`--check` 为恒真轻量存在性检查 (_fast_check 恒返回 0), 不提供信号; 待补真实判据"
   - id: "bus-e2e-harness"
     command: ["bin/ssot/bus-e2e-harness.py", "--count", "30", "--json"]
     ci_only: true
   # ADR-0181: ecos core/fabric/ops import zones (was dead .omo/_knowledge/zones-check.py)
   - id: "zones-check"
     command: ["projects/ecos/src/ecos/ssot/tools/partition_import_lint.py", "--json"]
+    # 同 state-freshness-check: 摘掉 ci_skip 前是「CI 永不执行」。
+    # CI 安全性实证: gac-gate.yml 用 `submodules: recursive` 检出 ⇒ ecos 树在;
+    # 该工具是纯静态 import zone 扫描, 无本机状态依赖。
     ci_only: true
-    ci_skip: true  # 本地 ecos 子模块可能已漂移, CI strict 跑
   # P45 W1 新增门禁 — 写协议 + 债务保护
   - id: "omo-state-write-guard"
     command: ["bin/gac/omo-state-write-guard.py"]
@@ -163,7 +174,10 @@ gates:
     command: ["bin/gac/check-severity-registry.py"]
   - id: "check-work-landed"
     command: ["bin/gac/check-work-landed.py"]
-    timeout: 45
+    # 与主仓 DEFAULT_POLICY 内联值 (240s) 对齐。45s 是 2026-10-14 实证 97s 运行时的
+    # 残留; #5991 已从根因 (225 次 git log) 降到 ~5s, 但两份声明长期分叉 ⇒ 生效值
+    # 一直是 45s。见债 GATE-FLAG-BROKEN-LIVES-IN-SUBMODULE-POLICY 同族第二例。
+    timeout: 240
   - id: "check-governance-ratio"
     command: ["bin/gac/check-governance-ratio.py"]
   - id: "check-redline-coverage"
@@ -239,7 +253,10 @@ gates:
     command: ["bin/ssot/bos-tracking-gate.py"]
   - id: "check-index-drift"
     command: ["bin/ssot/check-index-drift.py"]
-    ci_skip: true
+    # 三处 flag 曾互斥: 脚本 docstring 自述「CI gate」、主仓 DEFAULT_POLICY 兜底
+    # `ci_only: True`、本表 (权威源) `ci_skip: true` ⇒ CI 里被静默跳过。与兜底对齐
+    # 取 ci_only。见债 CHECK-INDEX-DRIFT-CI-SKIP-VS-TWO-OTHER-SOURCES。
+    ci_only: true
   - id: "scene-v3-guardrail"
     command: ["bin/ssot/scene-v3-guardrail.py"]
 
