@@ -4,7 +4,7 @@
 id: GAC-RULE-CR-COMMIT-LLM-ASSIST
 type: GacRule
 name: LLM-assisted commit (advisory 硬门)
-description: 'LLM 永远不能 auto-commit. 必须通过 bin/gac/commit-assist.py, 必须 write .commit-suggestion
+description: 'LLM 永远不能 auto-commit. 必须通过 bin/commit-assist.py, 必须 write .commit-suggestion
   (侧车)
 
   然后用户显式 git commit -F .commit-suggestion 接受.
@@ -32,7 +32,7 @@ properties:
   lifecycle: active
   version: 1.0.0
   created_at: '2026-07-07'
-  target: bin/gac/commit-assist.py
+  target: bin/commit-assist.py
   adr: ADR-0161
   source_type: native
   source_ref: bin/commit-assist.py
