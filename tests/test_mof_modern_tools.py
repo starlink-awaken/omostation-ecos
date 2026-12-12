@@ -139,3 +139,70 @@ class TestEcosConstraintCompiler:
         data = json.loads(out)
         failed = data.get("constraint_compiler", {}).get("failed_required", 0)
         assert failed == 0
+
+
+class TestMofScanExitCode:
+    """`--check-status` 的进程退出码必须反映合规与否。
+
+    缺陷 (债 MOF-SCAN-CHECK-STATUS-ALWAYS-EXIT-0): main() 在印完「不合规: N」之后
+    是裸 `return` ⇒ rc 恒 0, 上游 `... | tail -1` (无 pipefail) 与 `set +e`
+    把不合规一路洗成绿。
+    """
+
+    @staticmethod
+    def _load_module():
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("mof_scan_under_test", TOOLS / "mof-scan.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    @staticmethod
+    def _fixture(tmp_path, status):
+        (tmp_path / "m1").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "m2").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "m1" / "sample.yaml").write_text(
+            f"id: SAMPLE\ntype: Protocol\nstatus: {status}\n", encoding="utf-8"
+        )
+        (tmp_path / "m2" / "protocol.yaml").write_text(
+            "m2_type: Protocol\nthing:\n  m3_parent: sample\n"
+            "  stateMachine: {active: {}, deprecated: {}}\n",
+            encoding="utf-8",
+        )
+        return tmp_path
+
+    def test_returns_zero_when_compliant(self, monkeypatch, tmp_path, capsys):
+        module = self._load_module()
+        root = self._fixture(tmp_path, "active")
+        monkeypatch.setattr(module, "M1_DIR", root / "m1")
+        monkeypatch.setattr(module, "M2_DIR", root / "m2")
+        monkeypatch.setattr(module, "MOF_ROOT", root)
+        monkeypatch.setattr(sys, "argv", ["mof-scan.py", "--check-status"])
+        assert module.main() == 0
+        assert "不合规: 0" in capsys.readouterr().out
+
+    def test_returns_one_when_violation(self, monkeypatch, tmp_path, capsys):
+        module = self._load_module()
+        root = self._fixture(tmp_path, "not-a-real-status")
+        monkeypatch.setattr(module, "M1_DIR", root / "m1")
+        monkeypatch.setattr(module, "M2_DIR", root / "m2")
+        monkeypatch.setattr(module, "MOF_ROOT", root)
+        monkeypatch.setattr(sys, "argv", ["mof-scan.py", "--check-status"])
+        assert module.main() == 1
+        out = capsys.readouterr().out
+        assert "不合规: 1" in out and "not-a-real-status" in out
+
+    def test_read_only_branches_still_return_zero(self, monkeypatch, tmp_path, capsys):
+        """--summary / --json / --save 是只读报告, 不该被这次改动顺手改成非零。"""
+        module = self._load_module()
+        root = self._fixture(tmp_path, "active")
+        monkeypatch.setattr(module, "M1_DIR", root / "m1")
+        monkeypatch.setattr(module, "M2_DIR", root / "m2")
+        monkeypatch.setattr(module, "MOF_ROOT", root)
+        monkeypatch.setattr(module, "NODES_DIR", root / "generated" / "nodes")
+        for flag in ("--summary", "--json"):
+            monkeypatch.setattr(sys, "argv", ["mof-scan.py", flag])
+            # 只读分支是裸 return (None); `sys.exit(None)` 即进程 rc 0。
+            assert module.main() in (0, None), (flag, module.main())
+            capsys.readouterr()

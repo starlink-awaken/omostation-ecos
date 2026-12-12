@@ -18,6 +18,7 @@
 
 import argparse
 import json
+import sys
 import yaml
 from collections import Counter
 from datetime import datetime, timezone
@@ -155,7 +156,11 @@ def main():
         if violations:
             for v in violations[:20]:
                 print(f"    ⚠️ {v['id']}: status={v['status']} ({v['path']})")
-        return
+        # 合规与否此前**只存在于 stdout**: 这里是裸 `return` ⇒ 进程 rc 恒 0,
+        # 于是上游 `... --check-status | tail -1` (无 pipefail) 与 `set +e`
+        # 把「不合规」一路洗成绿 (债 MOF-SCAN-CHECK-STATUS-ALWAYS-EXIT-0)。
+        # 只读报告分支 (--summary/--json/--save) 仍返回 0, 那是对的。
+        return 1 if violations else 0
 
     # status 分布统计
     status_counts = Counter(n.get("status", "unknown") for n in m1_nodes)
@@ -186,4 +191,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
