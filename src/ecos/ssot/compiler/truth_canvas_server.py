@@ -258,7 +258,7 @@ loadFacts();
 
 
 class TruthCanvasRequestHandler(http.server.BaseHTTPRequestHandler):
-    facts_dir: Path = Path("~/Documents/@工作文档")
+    facts_dir: Path = Path.home() / "Documents/@工作文档"
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
