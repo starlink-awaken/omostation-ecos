@@ -9,25 +9,25 @@ status: active
 
 # AGENTS.md — ecos
 
-    > Scope: project-local developer guide for `ecos`.
-    > Workspace rules live in [`https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md); project metadata lives in [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml).
+> Scope: project-local developer guide for `ecos`.
+> Workspace rules live in [`https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md); project metadata lives in [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml).
 
-    ## Role
+## Role
 
-    - Layer: L0
-    - Stack: Python / uv / pytest
-    - Responsibility: 协议层：SSB、MOF、L0 约束与治理规则
+- Layer: L0
+- Stack: Python / uv / pytest
+- Responsibility: 协议层：SSB、MOF、L0 约束与治理规则
 
-    Do not copy volatile facts such as test counts, tool counts, service counts, ports, or current health into this file.
+Do not copy volatile facts such as test counts, tool counts, service counts, ports, or current health into this file.
 
-    ## Before Editing
+## Before Editing
 
-    1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
-    2. Check `git status --short` inside this project and at the workspace root.
-    3. Read the specific source or tests you are about to change.
-    4. Prefer project-local commands and targeted tests.
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-    ## Commands
+## Commands
 
     ```bash
     uv sync
@@ -41,32 +41,32 @@ status: active
     uv run ecos-constraint patrol [--strict]
     ```
 
-    ## Key Files
+## Key Files
 
-    - `src/ecos/ssot/registry/L0-constraints.yaml`
+- `src/ecos/ssot/registry/L0-constraints.yaml`
 - `src/ecos/ssot/mof/`
 - `src/ecos/ssot/tools/`
 - `src/ecos/l0/`
 
-    ## Gotchas
+## Gotchas
 
-    - `M1/M2/M3 节点数量以 ssot/mof 实际文件为准。`
+- `M1/M2/M3 节点数量以 ssot/mof 实际文件为准。`
 - 新增约束要落注册表、工具和验证链，不能只改文档。
 
-    ## Verification
+## Verification
 
-    - Documentation-only changes: run `uv run --with "pyyaml" python "https://github.com/starlink-awaken/omostation/blob/main/bin/ssot/doc-ssot-lint.py" --json` from this project or from the workspace root.
-    - Code changes: run the narrowest relevant project test first, then broaden if shared contracts changed.
-    - Cross-layer behavior: verify the caller and the callee, not just the touched module.
+- Documentation-only changes: run `uv run --with "pyyaml" python "https://github.com/starlink-awaken/omostation/blob/main/bin/ssot/doc-ssot-lint.py" --json` from this project or from the workspace root.
+- Code changes: run the narrowest relevant project test first, then broaden if shared contracts changed.
+- Cross-layer behavior: verify the caller and the callee, not just the touched module.
 
-    ## SSOT Pointers
+## SSOT Pointers
 
-    - Workspace architecture: [`https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md)
-    - Layer index: [`https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md)
-    - Project metadata: [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml)
-    - Runtime state: [`https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml`](https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml)（运行态文件，未入库；按需用 `bin/gac/materialize-system-state.py` 物化）
-    - System index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/SYSTEM-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/SYSTEM-INDEX.md) — 统一导航入口
-    - Projects index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-PROJECTS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-PROJECTS.md) — 项目索引
-    - Tools index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-TOOLS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-TOOLS.md) — 工具索引
-    - Knowledge index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-KNOWLEDGE.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-KNOWLEDGE.md) — 知识索引
-    - Agents index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-AGENTS.md) — Agent索引
+- Workspace architecture: [`https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md)
+- Layer index: [`https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md)
+- Project metadata: [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml)
+- Runtime state: [`https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml`](https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml)（运行态文件，未入库；按需用 `bin/gac/materialize-system-state.py` 物化）
+- System index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/SYSTEM-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/SYSTEM-INDEX.md) — 统一导航入口
+- Projects index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-PROJECTS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-PROJECTS.md) — 项目索引
+- Tools index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-TOOLS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-TOOLS.md) — 工具索引
+- Knowledge index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-KNOWLEDGE.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-KNOWLEDGE.md) — 知识索引
+- Agents index: [`https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/docs/INDEX-AGENTS.md) — Agent索引
