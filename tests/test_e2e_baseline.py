@@ -239,7 +239,7 @@ class TestE2E_State:  # noqa: N801
 
     def test_genome_has_phase8(self):
         """GENOME.md 已更新到 Phase 8"""
-        with open(os.path.join(ECOS, "GENOME.md")) as f:
+        with open(os.path.join(ECOS, "docs", "GENOME.md")) as f:
             genome = f.read()
         assert "Phase 8" in genome
         assert "v0.8.0" in genome

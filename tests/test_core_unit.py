@@ -50,7 +50,7 @@ class TestEcosCommon:
         """ECOS_HOME 指向项目根目录"""
         from ecos.common.ecos_common import ECOS_HOME
 
-        assert (ECOS_HOME / "GENOME.md").exists()
+        assert (ECOS_HOME / "docs" / "GENOME.md").exists()
 
     def test_ssb_db_path(self):
         """SSB_DB_PATH 指向正确的数据库文件"""

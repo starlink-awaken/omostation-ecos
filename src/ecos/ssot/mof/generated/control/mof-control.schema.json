@@ -404,7 +404,7 @@
           "type": "integer"
         },
         "write_owner": {
-          "description": "\u58f0\u660e\u7684\u6392\u4ed6\u6027\u5199\u5165\u6240\u6709\u8005 (\u5982 human:\u590f\u660e\u661f \u6216 script:bin/compass_radar.py)",
+          "description": "\u58f0\u660e\u7684\u6392\u4ed6\u6027\u5199\u5165\u6240\u6709\u8005 (\u5982 human:Principal \u6216 script:bin/compass_radar.py)",
           "type": "string"
         }
       },

@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ECOS = os.environ.get("ECOS_ROOT", str(Path(__file__).resolve().parents[1]))
-GENOME = os.path.join(ECOS, "GENOME.md")
+GENOME = os.path.join(ECOS, "docs", "GENOME.md")
 IRREV = os.path.join(ECOS, "docs/policy/IRREVERSIBLE-OPS.md")
 GUARD = os.path.join(ECOS, "scripts/realtime_guard.py")
 

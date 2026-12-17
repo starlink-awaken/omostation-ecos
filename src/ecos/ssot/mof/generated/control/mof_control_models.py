@@ -144,7 +144,7 @@ class Artifact(BaseModel):
     size: int | None = Field(None, description="\u5b57\u8282\u6570")
     mtime: str | None = Field(None, description="\u6700\u540e\u4fee\u6539\u65f6\u95f4")
     layer: str | None = Field(None, description="\u6240\u5c5e\u5c42")
-    write_owner: str | None = Field(None, description="\u58f0\u660e\u7684\u6392\u4ed6\u6027\u5199\u5165\u6240\u6709\u8005 (\u5982 human:\u590f\u660e\u661f \u6216 script:bin/compass_radar.py)")
+    write_owner: str | None = Field(None, description="\u58f0\u660e\u7684\u6392\u4ed6\u6027\u5199\u5165\u6240\u6709\u8005 (\u5982 human:Principal \u6216 script:bin/compass_radar.py)")
 
 class CognitiveFramework(BaseModel):
     """认知与思维框架——定义 AI 或 Agent 思考、分析、决策的模式和视角组合。如 BDSK (Builder, Devil, Sage, Keeper) 虚拟董事会框架。回答"以什么视角思考"。"""
