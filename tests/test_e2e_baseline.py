@@ -100,12 +100,14 @@ class TestE2E_SSB_Lifecycle:  # noqa: N801
         assert "agent_signature" in code, "F4: must include agent_signature"
         assert "FROM ssb_events" in code, "F4: dump must query full table"
 
-    def test_ssb_file_exists(self):
-        """SSB 数据库和 JSONL 文件存在"""
-        db = os.path.join(ECOS, "LADS/ssb/ecos.db")
-        jsonl = os.path.join(ECOS, "LADS/ssb/ecos.jsonl")
-        assert os.path.exists(db), "ecos.db missing"
-        assert os.path.exists(jsonl), "ecos.jsonl missing"
+    def test_ssb_file_exists(self, ssb):
+        """SSB 存储落地: auto_init 建库 (ecos.db)
+
+        LADS/ssb/ecos.jsonl 是历史迁移面 (只有 ssb_schema_migrate 写), 不是主
+        存储; 入仓的那份是 0 字节占位, 让干净检出悄悄通过一个空断言, 故不再
+        断言它。
+        """
+        assert os.path.exists(os.path.join(ECOS, "LADS/ssb/ecos.db")), "ecos.db missing"
 
 
 # ═══════════════════════════════════════════
@@ -230,8 +232,8 @@ class TestE2E_State:  # noqa: N801
             assert c in agents, f"AGENTS.md missing: {c}"
 
     def test_handoff_exists_and_valid(self):
-        """HANDOFF 存在且包含 agent_signature"""
-        handoff = os.path.join(ECOS, "LADS/HANDOFF/LATEST.md")
+        """HANDOFF 存在且包含 agent_signature (读 tests/fixtures 夹具)"""
+        handoff = os.path.join(ECOS, "tests", "fixtures", "lads_data", "HANDOFF", "LATEST.md")
         assert os.path.exists(handoff)
         with open(handoff) as f:
             content = f.read()
@@ -254,8 +256,8 @@ class TestE2E_CrossDomain:  # noqa: N801
     """端到端: Integrate 管道 + cross_refs"""
 
     def test_cross_refs_valid(self):
-        """cross_refs 格式有效"""
-        refs_path = os.path.join(ECOS, "LADS/cross_refs.jsonl")
+        """cross_refs 格式有效 (读 tests/fixtures 夹具, 不依赖入仓的运行时面)"""
+        refs_path = os.path.join(ECOS, "tests", "fixtures", "lads_data", "cross_refs.jsonl")
         with open(refs_path) as f:
             refs = [json.loads(line) for line in f if line.strip()]
 

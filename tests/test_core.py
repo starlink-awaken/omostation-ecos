@@ -261,10 +261,10 @@ class TestIntegration:
         assert "emergence" in state
 
     def test_cross_refs_exists(self):
-        """cross_refs.jsonl 存在且格式正确"""
+        """cross_refs.jsonl 格式正确 (读 tests/fixtures 夹具, 不依赖入仓的运行时面)"""
         cross_refs = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "LADS/cross_refs.jsonl",
+            "tests", "fixtures", "lads_data", "cross_refs.jsonl",
         )
         with open(cross_refs) as f:
             refs = [json.loads(line) for line in f if line.strip()]
