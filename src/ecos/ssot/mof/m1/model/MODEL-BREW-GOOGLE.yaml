@@ -3,30 +3,32 @@ status: active
 engine_ref: ENG-CC-SWITCH
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-07-14T08:42:32Z'
+  synced_at: '2026-12-13T22:01:36Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync
   freshness_policy: weekly
 models:
-- model_id: gemini-2.0-flash
-  display_name: Gemini 2.0 Flash
-  cost_per_1k_input: 0.0001
-  cost_per_1k_output: 0.0004
+- model_id: deep-research-max-preview-04-2026
+  display_name: Deep Research Max Preview (Apr-21-2026)
+  cost_per_1k_input: 0.002
+  cost_per_1k_output: 0.012
   context_window: 1000000
   capabilities:
   - chat
   - vision
   - tools
-- model_id: gemini-2.0-flash-lite
-  display_name: Gemini 2.0 Flash-Lite
-  cost_per_1k_input: 7.5e-05
-  cost_per_1k_output: 0.0003
+  - reasoning
+- model_id: deep-research-preview-04-2026
+  display_name: Deep Research Preview (Apr-21-2026)
+  cost_per_1k_input: 0.002
+  cost_per_1k_output: 0.012
   context_window: 1000000
   capabilities:
   - chat
   - vision
   - tools
+  - reasoning
 - model_id: gemini-2.5-flash
   display_name: Gemini 2.5 Flash
   cost_per_1k_input: 0.0003
@@ -40,12 +42,11 @@ models:
 - model_id: gemini-2.5-flash-image
   display_name: Nano Banana
   cost_per_1k_input: 0.0003
-  cost_per_1k_output: 0.03
-  context_window: 32800
+  cost_per_1k_output: 0.0025
+  context_window: 65500
   capabilities:
   - chat
   - vision
-  - reasoning
 - model_id: gemini-2.5-flash-lite
   display_name: Gemini 2.5 Flash-Lite
   cost_per_1k_input: 0.0001
@@ -65,8 +66,8 @@ models:
   - chat
 - model_id: gemini-2.5-pro
   display_name: Gemini 2.5 Pro
-  cost_per_1k_input: 0.00125
-  cost_per_1k_output: 0.01
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.00375
   context_window: 1000000
   capabilities:
   - chat
@@ -90,30 +91,20 @@ models:
   - vision
   - tools
   - reasoning
-- model_id: gemini-3-pro-image-preview
+- model_id: gemini-3-pro-image
   display_name: Nano Banana Pro
   cost_per_1k_input: 0.002
-  cost_per_1k_output: 0.12
-  context_window: 131100
-  capabilities:
-  - chat
-  - vision
-  - reasoning
-- model_id: gemini-3-pro-preview
-  display_name: Gemini 3 Pro Preview
-  cost_per_1k_input: 0.002
   cost_per_1k_output: 0.012
-  context_window: 1000000
+  context_window: 65500
   capabilities:
   - chat
   - vision
-  - tools
   - reasoning
-- model_id: gemini-3.1-flash-image-preview
+- model_id: gemini-3.1-flash-image
   display_name: Nano Banana 2
   cost_per_1k_input: 0.0005
-  cost_per_1k_output: 0.06
-  context_window: 65500
+  cost_per_1k_output: 0.003
+  context_window: 131100
   capabilities:
   - chat
   - vision
@@ -128,15 +119,33 @@ models:
   - vision
   - tools
   - reasoning
-- model_id: gemini-3.1-flash-lite-preview
-  display_name: Gemini 3.1 Flash Lite Preview
+- model_id: gemini-3.1-flash-lite-image
+  display_name: Nano Banana 2 Lite
   cost_per_1k_input: 0.00025
   cost_per_1k_output: 0.0015
-  context_window: 1000000
+  context_window: 65500
   capabilities:
   - chat
   - vision
   - tools
+  - reasoning
+- model_id: gemini-3.1-flash-live-preview
+  display_name: Gemini 3.1 Flash Live Preview
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.0045
+  context_window: 131100
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-3.1-flash-tts-preview
+  display_name: Gemini 3.1 Flash TTS Preview
+  cost_per_1k_input: 0.001
+  cost_per_1k_output: 0.02
+  context_window: 8200
+  capabilities:
+  - chat
   - reasoning
 - model_id: gemini-3.1-pro-preview
   display_name: Gemini 3.1 Pro Preview
@@ -168,15 +177,8 @@ models:
   - vision
   - tools
   - reasoning
-- model_id: gemini-embedding-001
-  display_name: Gemini Embedding 001
-  cost_per_1k_input: 0.00015
-  cost_per_1k_output: 0
-  context_window: 2000
-  capabilities:
-  - chat
-- model_id: gemini-flash-latest
-  display_name: Gemini Flash Latest
+- model_id: gemini-3.5-flash-lite
+  display_name: Gemini 3.5 Flash Lite
   cost_per_1k_input: 0.0003
   cost_per_1k_output: 0.0025
   context_window: 1000000
@@ -185,24 +187,127 @@ models:
   - vision
   - tools
   - reasoning
-- model_id: gemini-flash-lite-latest
-  display_name: Gemini Flash-Lite Latest
-  cost_per_1k_input: 0.0001
-  cost_per_1k_output: 0.0004
+- model_id: gemini-3.5-live-translate-preview
+  display_name: Gemini 3.5 Live Translate Preview
+  cost_per_1k_input: 0.0035
+  cost_per_1k_output: 0.021
+  context_window: 16400
+  capabilities:
+  - chat
+- model_id: gemini-3.6-flash
+  display_name: Gemini 3.6 Flash
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.00375
   context_window: 1000000
   capabilities:
   - chat
   - vision
   - tools
   - reasoning
-- model_id: gemini-omni-flash-preview
-  display_name: Gemini Omni Flash Preview
-  cost_per_1k_input: 0.0015
-  cost_per_1k_output: 0.0175
-  context_window: 131100
+- model_id: gemini-3.7-flash
+  display_name: Gemini 3.7 Flash
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.00375
+  context_window: 1000000
   capabilities:
   - chat
   - vision
+  - tools
+  - reasoning
+- model_id: gemini-3.8-flash
+  display_name: Gemini 3.8 Flash
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.00375
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-4-argon
+  display_name: Gemini 4 Argon
+  cost_per_1k_input: 0.004
+  cost_per_1k_output: 0.02
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-4-carbon
+  display_name: Gemini 4 Carbon
+  cost_per_1k_input: 0.004
+  cost_per_1k_output: 0.02
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-4-hydrogen
+  display_name: Gemini 4 Hydrogen
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-4-neon
+  display_name: Gemini 4 Neon
+  cost_per_1k_input: 0.003
+  cost_per_1k_output: 0.015
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-embedding-001
+  display_name: Gemini Embedding 001
+  cost_per_1k_input: 0.00015
+  cost_per_1k_output: 0
+  context_window: 2000
+  capabilities:
+  - chat
+- model_id: gemini-embedding-2
+  display_name: Gemini Embedding 2
+  cost_per_1k_input: 0.0002
+  cost_per_1k_output: 0
+  context_window: 8200
+  capabilities:
+  - chat
+  - vision
+- model_id: gemini-flash-latest
+  display_name: Gemini Flash Latest
+  cost_per_1k_input: 0.00075
+  cost_per_1k_output: 0.00375
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-flash-lite-latest
+  display_name: Gemini Flash-Lite Latest
+  cost_per_1k_input: 0.0003
+  cost_per_1k_output: 0.0025
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-pro-latest
+  display_name: Gemini Pro Latest
+  cost_per_1k_input: 0.002
+  cost_per_1k_output: 0.012
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
   - reasoning
 - model_id: gemma-4-26b-a4b-it
   display_name: Gemma 4 26B A4B IT
@@ -224,3 +329,19 @@ models:
   - vision
   - tools
   - reasoning
+- model_id: lyria-3-clip-preview
+  display_name: Lyria 3 Clip Preview
+  cost_per_1k_input: 0
+  cost_per_1k_output: 0
+  context_window: 131100
+  capabilities:
+  - chat
+  - vision
+- model_id: lyria-3-pro-preview
+  display_name: Lyria 3 Pro Preview
+  cost_per_1k_input: 0
+  cost_per_1k_output: 0
+  context_window: 131100
+  capabilities:
+  - chat
+  - vision
