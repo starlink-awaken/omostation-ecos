@@ -3,42 +3,46 @@ status: active
 engine_ref: ENG-DEEPSEEK-CLOUD
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-07-14T08:42:29Z'
+  synced_at: '2026-12-13T22:01:34Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync
   freshness_policy: weekly
 models:
-- model_id: deepseek-chat
-  display_name: DeepSeek Chat
-  cost_per_1k_input: 0.00014
-  cost_per_1k_output: 0.00028
+- model_id: deepseek-flash
+  display_name: DeepSeek V4.1 Flash 1017
+  cost_per_1k_input: 0.00015
+  cost_per_1k_output: 0.0006
   context_window: 1000000
   capabilities:
   - chat
-  - tools
-- model_id: deepseek-reasoner
-  display_name: DeepSeek Reasoner
-  cost_per_1k_input: 0.00014
-  cost_per_1k_output: 0.00028
-  context_window: 1000000
-  capabilities:
-  - chat
+  - vision
   - tools
   - reasoning
 - model_id: deepseek-v4-flash
   display_name: DeepSeek V4 Flash
-  cost_per_1k_input: 0.00014
-  cost_per_1k_output: 0.00028
+  cost_per_1k_input: 0.00015
+  cost_per_1k_output: 0.0006
   context_window: 1000000
   capabilities:
   - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: deepseek-v4-flash-vision-exp
+  display_name: DeepSeek V4 Flash Vision Exp
+  cost_per_1k_input: 0.00015
+  cost_per_1k_output: 0.0006
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
   - tools
   - reasoning
 - model_id: deepseek-v4-pro
   display_name: DeepSeek V4 Pro
-  cost_per_1k_input: 0.000435
-  cost_per_1k_output: 0.00087
+  cost_per_1k_input: 0.00066
+  cost_per_1k_output: 0.00198
   context_window: 1000000
   capabilities:
   - chat
