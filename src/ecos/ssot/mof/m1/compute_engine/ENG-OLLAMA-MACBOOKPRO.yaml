@@ -7,8 +7,8 @@ supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
 cost_multiplier: 0.0001
-status: active
-description: "MacBook Pro M5 Max 上的 Ollama (本机)"
+status: draft
+description: "MacBook Pro M5 Max 上的 Ollama (本机) — 退役: 本机 Ollama 未运行, 11434 无后端(转发器空转), 引擎仅注册 gpt-4o 离线兜底且无别名引用"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/
@@ -20,3 +20,6 @@ state_history:
   - state: active
     timestamp: '2026-08-10T12:45:00Z'
     reason: default_disable_thinking_for_fallback_latency_openai_compat
+  - state: draft
+    timestamp: '2026-12-21T04:17:38Z'
+    reason: '退役(只读调研 C 级): 本机 Ollama 未运行, 11434 仅 tailnet_forward 转发器空转无后端; gateway 仅注册 3 个 gpt-4o 离线兜底模型且无别名引用, gpt-4o 另有 6 个真实引擎; 转 draft 使 gateway 不再加载(有 draft 先例)'

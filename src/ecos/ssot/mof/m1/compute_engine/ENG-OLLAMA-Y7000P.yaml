@@ -7,8 +7,8 @@ supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
 cost_multiplier: 0.0001
-status: active
-description: "Y7000P (Windows 11) 上的 Ollama — via Tailscale"
+status: draft
+description: "Y7000P (Windows 11) 上的 Ollama — via Tailscale — 退役: SSOT 端点 100.64.43.36 在当前 tailnet 不存在, 11434 不可达, 引擎仅 gpt-4o 离线兜底且无别名引用"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/
@@ -20,3 +20,6 @@ state_history:
   - state: active
     timestamp: '2026-08-10T12:45:00Z'
     reason: default_disable_thinking_for_fallback_latency_openai_compat
+  - state: draft
+    timestamp: '2026-12-21T04:17:38Z'
+    reason: '退役(只读调研 C 级): SSOT 端点 100.64.43.36 在当前 tailnet 节点表不存在, 11434 连接 Timeout; gateway 仅注册 gpt-4o 离线兜底且无别名引用; 转 draft 使 gateway 不再加载'
