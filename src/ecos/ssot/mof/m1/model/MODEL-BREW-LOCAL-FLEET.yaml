@@ -1,0 +1,139 @@
+type: ModelDefinition
+status: active
+engine_ref: ENG-SPLASH-UM02
+governance:
+  owner: aetherforge-gateway
+  steward: compute-hub
+  freshness_policy: "实测准入: 只有常驻模型进清单; LM Link 目录可见但按需加载不可承诺算力, 绝不登记"
+models:
+# ── 35B MoE 档 (um02:8001, splash 常驻) ──
+- model_id: qwen4-35b-a3b-splash
+  display_name: "Qwen3.6-35B-A3B-Splash (um02, MoE 档)"
+  engine_ref: ENG-SPLASH-UM02
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat, tools]
+  runs_on: unit-mac-02
+  weights:
+    size_bytes: 32650000000
+    checksum: unverified
+    nodes: [unit-mac-02]
+# ── 27B dense 档 (um02:8002, splash 常驻) ──
+- model_id: qwen3.8-27b-splash
+  display_name: "Qwen3.8-27B-Splash (um02, dense 档)"
+  engine_ref: ENG-SPLASH-UM02
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat]
+  runs_on: unit-mac-02
+  weights:
+    size_bytes: 18000000000
+    checksum: unverified
+    nodes: [unit-mac-02]
+# ── um01 同款双档 (splash 常驻) ──
+- model_id: qwen4-35b-a3b-splash-um01
+  display_name: "Qwen3.6-35B-A3B-Splash (um01, MoE 档)"
+  engine_ref: ENG-SPLASH-UM01
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat, tools]
+  runs_on: unit-mac-01
+  weights:
+    size_bytes: 32650000000
+    checksum: unverified
+    nodes: [unit-mac-01]
+- model_id: qwen3.8-27b-splash-um01
+  display_name: "Qwen3.8-27B-Splash (um01, dense 档)"
+  engine_ref: ENG-SPLASH-UM01
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat]
+  runs_on: unit-mac-01
+  weights:
+    size_bytes: 18000000000
+    checksum: unverified
+    nodes: [unit-mac-01]
+# ── 本机 MBP 常驻 (1M 上下文) ──
+- model_id: qwen4-35b-a3b-splash-local
+  display_name: "qwen4-35b-a3b-splash (MBP, 1M ctx)"
+  engine_ref: ENG-LMSTUDIO-MACBOOKPRO
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 1048576
+  capabilities: [chat, tools, vision]
+  runs_on: mobile-mac-01
+  weights:
+    size_bytes: 32650000000
+    checksum: unverified
+    nodes: [mobile-mac-01]
+- model_id: qwen3-coder-30b-a3b-instruct-mlx
+  display_name: "qwen3-coder-30b (MBP 常驻)"
+  engine_ref: ENG-LMSTUDIO-MACBOOKPRO
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat, tools]
+  runs_on: mobile-mac-01
+  weights:
+    size_bytes: 18000000000
+    checksum: unverified
+    nodes: [mobile-mac-01]
+# ── um03 Ollama 常驻 ──
+- model_id: gpt-oss-20b
+  display_name: "gpt-oss:20b (um03 ollama)"
+  engine_ref: ENG-OLLAMA-UM03
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 8192
+  capabilities: [chat]
+  runs_on: unit-mac-03
+  weights:
+    size_bytes: 13000000000
+    checksum: unverified
+    nodes: [unit-mac-03]
+- model_id: bge-m3-embedding
+  display_name: "bge-m3 (um03 ollama, 1024 维)"
+  engine_ref: ENG-OLLAMA-UM03
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 8192
+  capabilities: [embedding]
+  runs_on: unit-mac-03
+  weights:
+    size_bytes: 1200000000
+    checksum: unverified
+    nodes: [unit-mac-03]
+# ── 本机 embedding ──
+- model_id: nomic-embed-text-v1.5
+  display_name: "nomic-embed (MBP LM Studio)"
+  engine_ref: ENG-LMSTUDIO-MACBOOKPRO
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 8192
+  capabilities: [embedding]
+  runs_on: mobile-mac-01
+  weights:
+    size_bytes: 130000000
+    checksum: unverified
+    nodes: [mobile-mac-01]
+# ── 集群兜底 (default 常驻路由) ──
+- model_id: cluster-default
+  display_name: "集群兜底 default (18080 跨节点容灾+视觉转CUDA)"
+  engine_ref: ENG-SPLASH-CLUSTER
+  cost_per_1k_input: 0.0
+  cost_per_1k_output: 0.0
+  context_window: 32768
+  capabilities: [chat, vision]
+  runs_on: cluster
+  weights:
+    size_bytes: 0
+    checksum: virtual
+    nodes: []
+
+model_driven_refs:
+  source: "2026-12-21 全量实测: splash 0.4s/看图2.5s/ollama 1.3s/embedding 1024维; 按 16s+ 的按需模型一律不收"
+  export: "magpie provider aetherforge 唯一接入点"

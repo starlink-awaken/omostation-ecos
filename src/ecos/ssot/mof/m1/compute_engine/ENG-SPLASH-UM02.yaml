@@ -1,0 +1,28 @@
+id: ENG-SPLASH-UM02
+type: ComputeEngine
+node_ref: NODE-UNIT-MAC-02
+engine_type: splash_server
+base_url: "http://100.124.50.75:8001/v1"
+base_url_b: "http://100.124.50.75:8002/v1"
+supported_protocols: ["openai"]
+request_defaults:
+  reasoning_effort: none
+  cost_multiplier: 0.0001
+status: active
+resident:
+  models:
+    - model_id: "Qwen3.6-35B-A3B-Splash"   # 8001: 35B MoE 档
+      context: 32768
+    - model_id: "Qwen3.8-27B-Splash"      # 8002: 27B dense 档
+      context: 32768
+  note: "splash serve-native 常驻进程(--idle-release off), 不需要额外守护; 声明仅用于审计对表"
+description: "unit-mac-02 的 splash 双服务 (单位实验网, 经集群网关 18080 遥测 0.4s 秒回)"
+
+model_driven_refs:
+  source_file: projects/ecos/src/ecos/ssot/mof/m1/
+  source: "omlx-smart-gateway /gateway/status 实测端点表 2026-12-21"
+
+state_history:
+  - state: active
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '算力中枢收编: splash 常驻服务(0.4-1s 实测)取代按需加载成为本地主力档'

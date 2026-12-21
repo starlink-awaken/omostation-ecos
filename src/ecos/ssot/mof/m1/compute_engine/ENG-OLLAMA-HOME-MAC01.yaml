@@ -1,0 +1,20 @@
+id: ENG-OLLAMA-HOME-MAC01
+type: ComputeEngine
+node_ref: NODE-HOME-MAC-01
+engine_type: local_daemon
+base_url: "http://192.168.31.184:11434/v1"
+supported_protocols: ["openai"]
+request_defaults:
+  reasoning_effort: none
+  cost_multiplier: 0.0001
+status: standby
+description: "home-mac-01 的 Ollama — 跨站(家↔单位)35s 冷启, 仅灾难兜底, 不进常规路由"
+
+model_driven_refs:
+  source_file: projects/ecos/src/ecos/ssot/mof/m1/
+  source: "omlx-smart-gateway 遥测 32-53ms 探活, 但实测按需冷启 35.2s"
+
+state_history:
+  - state: standby
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '算力中枢收编: 跨站延迟不适合常规路由, 登记为灾难兜底档'

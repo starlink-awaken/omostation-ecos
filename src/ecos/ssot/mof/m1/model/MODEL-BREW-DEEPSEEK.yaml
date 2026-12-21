@@ -3,14 +3,14 @@ status: active
 engine_ref: ENG-DEEPSEEK-CLOUD
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-12-13T22:01:34Z'
+  synced_at: '2026-12-20T22:01:28Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync
   freshness_policy: weekly
 models:
 - model_id: deepseek-flash
-  display_name: DeepSeek V4.1 Flash 1017
+  display_name: DeepSeek V4.1 Flash 1214
   cost_per_1k_input: 0.00015
   cost_per_1k_output: 0.0006
   context_window: 1000000

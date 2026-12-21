@@ -1,5 +1,5 @@
 type: ModelDefinition
-status: active
+status: draft
 engine_ref: ENG-OMLX-LOCAL
 model_driven_refs:
   source: "omlxc daemon GET /api/v1/models"
@@ -77,3 +77,7 @@ models:
   capabilities:
   - chat
   runs_on: MBP-oMLX-App
+
+state_note:
+  timestamp: '2026-12-21T21:30:00Z'
+  reason: '随 ENG-OMLX-LOCAL 退役(算力中枢收编): omlxcd socket 不存在, 目录逻辑模型无物理执行; 本地算力改由 MODEL-BREW-LOCAL-FLEET.yaml 的实测常驻清单承接'
