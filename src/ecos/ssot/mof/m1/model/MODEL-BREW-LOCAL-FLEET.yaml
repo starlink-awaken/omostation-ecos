@@ -60,6 +60,7 @@ models:
 # ── 本机 MBP 常驻 (1M 上下文) ──
 - model_id: qwen4-35b-a3b-splash-local
   display_name: "qwen4-35b-a3b-splash (MBP, 1M ctx)"
+  weights_aggregate_sha256: "08ebbed722a726892cf236c25c1b92b75f693dd86b666bf28164291b7c95907e"
   engine_ref: ENG-LMSTUDIO-MACBOOKPRO
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
