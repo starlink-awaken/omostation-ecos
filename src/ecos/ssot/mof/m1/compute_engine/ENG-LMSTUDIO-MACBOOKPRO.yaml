@@ -14,17 +14,12 @@ resident:
     - model_id: "qwen4-35b-a3b-splash"
       context: 1048576
       identifier: "omlxc-2173df39953c3514"
-    - model_id: "qwen3-coder-30b-a3b-instruct-mlx"
-      context: 32768
-    - model_id: "text-embedding-nomic-embed-text-v1.5"
-      context: 8192
-      capability: embedding
   note: "lms-resident 守护(local-ops, 每2分钟对表)保证在位; splash 1M 上下文是它入选 pool-long 的理由"
-description: "MBP (M5 Max 137GB) 本机 LM Studio — 常驻 splash 1M + coder + embedding"
+description: "MBP (M5 Max 137GB) 本机 LM Studio — 常驻 splash 1M (coder/embed 均未落盘，不承载算力)"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/
-  source: "实测 2026-12-21: splash 0.2s / 图片 SEES / lms ps 常驻无 TTL"
+  source: "实测 2026-12-21: splash 0.2s / 图片 SEES / lms ps 常驻无 TTL；qwen3-coder-next-mlx 与 nomic 仅在 LM Link 目录可见，未落盘"
 
 state_history:
   - state: active

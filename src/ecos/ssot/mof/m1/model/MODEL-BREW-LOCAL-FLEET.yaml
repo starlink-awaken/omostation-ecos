@@ -71,18 +71,6 @@ models:
     size_bytes: 30421598262
     checksum: unverified
     nodes: [mobile-mac-01]
-- model_id: qwen3-coder-next-mlx
-  display_name: "qwen3-coder-next-mlx (MBP LM Link)"
-  engine_ref: ENG-LMSTUDIO-MACBOOKPRO
-  cost_per_1k_input: 0.0
-  cost_per_1k_output: 0.0
-  context_window: 32768
-  capabilities: [chat, tools]
-  runs_on: mobile-mac-01
-  weights:
-    size_bytes: 44855918167
-    checksum: unverified
-    nodes: [mobile-mac-01]
 # ── um03 Ollama 常驻 ──
 - model_id: gpt-oss-20b
   display_name: "gpt-oss:20b (um03 ollama)"
@@ -109,18 +97,6 @@ models:
     checksum: unverified
     nodes: [unit-mac-03]
 # ── 本机 embedding ──
-- model_id: text-embedding-nomic-embed-text-v1.5
-  display_name: "nomic-embed (MBP LM Studio, 经 LM Link 多端可见)"
-  engine_ref: ENG-LMSTUDIO-MACBOOKPRO
-  cost_per_1k_input: 0.0
-  cost_per_1k_output: 0.0
-  context_window: 8192
-  capabilities: [embedding]
-  runs_on: mobile-mac-01
-  weights:
-    size_bytes: 84106624
-    checksum: unverified
-    nodes: [mobile-mac-01]
 # ── 集群兜底 (default 常驻路由) ──
 - model_id: cluster-default
   display_name: "集群兜底 default (18080 跨节点容灾+视觉转CUDA)"
