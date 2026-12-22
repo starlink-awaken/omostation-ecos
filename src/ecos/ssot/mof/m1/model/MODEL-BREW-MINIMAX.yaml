@@ -3,12 +3,22 @@ status: active
 engine_ref: ENG-CC-SWITCH
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-12-13T22:01:44Z'
+  synced_at: '2026-12-20T22:01:38Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync
   freshness_policy: weekly
 models:
+- model_id: DeepSeek-Flash
+  display_name: DeepSeek V4.1 Flash 1214
+  cost_per_1k_input: 0.00015
+  cost_per_1k_output: 0.0006
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
 - model_id: MiniMax-M2
   display_name: MiniMax-M2
   cost_per_1k_input: 0.0003
@@ -87,6 +97,16 @@ models:
   display_name: MiniMax-M4
   cost_per_1k_input: 0.0008
   cost_per_1k_output: 0.0031
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: MiniMax-M4-Highspeed
+  display_name: MiniMax-M4-Highspeed
+  cost_per_1k_input: 0.0016
+  cost_per_1k_output: 0.0062
   context_window: 1000000
   capabilities:
   - chat

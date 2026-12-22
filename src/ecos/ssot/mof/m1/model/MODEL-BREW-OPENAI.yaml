@@ -3,7 +3,7 @@ status: active
 engine_ref: ENG-OPENROUTER-CLOUD
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-12-13T22:01:31Z'
+  synced_at: '2026-12-20T22:01:26Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync

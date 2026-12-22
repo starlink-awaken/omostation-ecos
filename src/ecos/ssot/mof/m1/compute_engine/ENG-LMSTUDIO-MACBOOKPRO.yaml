@@ -6,13 +6,20 @@ base_url: "http://localhost:1234/v1"
 supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
-cost_multiplier: 0.0001
+  cost_multiplier: 0.0001
 status: active
-lm_link_pool: "LM-Link-Mesh"   # 三机经 LM Studio LM Link 互联为同一模型池(43模型), 各端点等价; 计算在线数时勿重复计
-description: "MacBook Pro M5 Max 上的 LM Studio (本机)"
+lm_link_pool: "LM-Link-Mesh"   # 经 LM Link 互联可见 um01/02 目录(仅发现, 按需加载不承诺算力)
+resident:
+  models:
+    - model_id: "qwen4-35b-a3b-splash"
+      context: 1048576
+      identifier: "omlxc-2173df39953c3514"
+  note: "lms-resident 守护(local-ops, 每2分钟对表)保证在位; splash 1M 上下文是它入选 pool-long 的理由"
+description: "MBP (M5 Max 137GB) 本机 LM Studio — 常驻 splash 1M (coder/embed 均未落盘，不承载算力)"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/
+  source: "实测 2026-12-21: splash 0.2s / 图片 SEES / lms ps 常驻无 TTL；qwen3-coder-next-mlx 与 nomic 仅在 LM Link 目录可见，未落盘"
 
 state_history:
   - state: active
@@ -21,3 +28,6 @@ state_history:
   - state: active
     timestamp: '2026-08-10T12:45:00Z'
     reason: default_disable_thinking_for_fallback_latency
+  - state: active
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '算力中枢收编: 补常驻声明(splash 1M/coder/embed), LM Link 目录与常驻算力分离登记'

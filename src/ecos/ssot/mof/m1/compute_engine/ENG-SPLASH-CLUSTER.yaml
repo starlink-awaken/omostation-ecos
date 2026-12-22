@@ -1,0 +1,28 @@
+id: ENG-SPLASH-CLUSTER
+type: ComputeEngine
+node_ref: NODE-LOCAL-MAC
+engine_type: cluster_gateway
+base_url: "http://127.0.0.1:18080/v1"
+supported_protocols: ["openai"]
+request_defaults:
+  reasoning_effort: none
+  cost_multiplier: 0.0001
+status: active
+resident:
+  models:
+    - model_id: "default"
+      context: 32768
+  note: "omlx-smart-gateway v3.6 集群总控(13端点/5机); 只用 default 常驻路由, 按需模型名(gpt-oss-120b 等)会 400 绝不进清单"
+capabilities:
+  vision_routing: "图片自动转 y7000p CUDA (glm-ocr/qwen3-vl)"
+  failover: "本机 splash 忙时自动切换 um01/um02"
+description: "omlx-smart-gateway 集群兜底 — 吸收其跨节点容灾与多模态路由能力, 降级为兜底引擎"
+
+model_driven_refs:
+  source_file: projects/ecos/src/ecos/ssot/mof/m1/
+  source: "实测 2026-12-21: default 0.7s / Qwen3.6-35B 0.8s / 看图 2.5s"
+
+state_history:
+  - state: active
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '算力中枢收编: 集群网关吸收为兜底引擎, 不再独立维护路由表'

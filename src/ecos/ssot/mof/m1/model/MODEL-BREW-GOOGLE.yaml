@@ -3,7 +3,7 @@ status: active
 engine_ref: ENG-CC-SWITCH
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-12-13T22:01:36Z'
+  synced_at: '2026-12-20T22:01:31Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync
@@ -66,8 +66,8 @@ models:
   - chat
 - model_id: gemini-2.5-pro
   display_name: Gemini 2.5 Pro
-  cost_per_1k_input: 0.00075
-  cost_per_1k_output: 0.00375
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat
@@ -127,7 +127,6 @@ models:
   capabilities:
   - chat
   - vision
-  - tools
   - reasoning
 - model_id: gemini-3.1-flash-live-preview
   display_name: Gemini 3.1 Flash Live Preview
@@ -146,7 +145,6 @@ models:
   context_window: 8200
   capabilities:
   - chat
-  - reasoning
 - model_id: gemini-3.1-pro-preview
   display_name: Gemini 3.1 Pro Preview
   cost_per_1k_input: 0.002
@@ -196,8 +194,8 @@ models:
   - chat
 - model_id: gemini-3.6-flash
   display_name: Gemini 3.6 Flash
-  cost_per_1k_input: 0.00075
-  cost_per_1k_output: 0.00375
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat
@@ -206,8 +204,8 @@ models:
   - reasoning
 - model_id: gemini-3.7-flash
   display_name: Gemini 3.7 Flash
-  cost_per_1k_input: 0.00075
-  cost_per_1k_output: 0.00375
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat
@@ -216,8 +214,8 @@ models:
   - reasoning
 - model_id: gemini-3.8-flash
   display_name: Gemini 3.8 Flash
-  cost_per_1k_input: 0.00075
-  cost_per_1k_output: 0.00375
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat
@@ -281,8 +279,8 @@ models:
   - vision
 - model_id: gemini-flash-latest
   display_name: Gemini Flash Latest
-  cost_per_1k_input: 0.00075
-  cost_per_1k_output: 0.00375
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat
@@ -293,6 +291,16 @@ models:
   display_name: Gemini Flash-Lite Latest
   cost_per_1k_input: 0.0003
   cost_per_1k_output: 0.0025
+  context_window: 1000000
+  capabilities:
+  - chat
+  - vision
+  - tools
+  - reasoning
+- model_id: gemini-helium
+  display_name: Gemini Helium
+  cost_per_1k_input: 0.0015
+  cost_per_1k_output: 0.0075
   context_window: 1000000
   capabilities:
   - chat

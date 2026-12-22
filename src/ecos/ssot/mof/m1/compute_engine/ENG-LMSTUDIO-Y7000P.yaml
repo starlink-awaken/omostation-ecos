@@ -7,7 +7,7 @@ supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
 cost_multiplier: 0.0001
-status: active
+status: draft
 lm_link_pool: "LM-Link-Mesh"   # 三机经 LM Studio LM Link 互联为同一模型池(43模型), 各端点等价; 计算在线数时勿重复计
 description: "Y7000P (Windows) 上的 LMStudio — via Tailscale"
 
@@ -21,3 +21,6 @@ state_history:
   - state: active
     timestamp: '2026-08-10T12:45:00Z'
     reason: default_disable_thinking_for_fallback_latency
+  - state: draft
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '退役(算力中枢收编): y7000p 的 LM Studio :1234 不在集群网关 18080 端点表(实际提供 cuda 多模态/OCR/视觉, 由 ENG-SPLASH-CLUSTER 兜底路由承接); 本引擎无健康证据'

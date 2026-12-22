@@ -7,7 +7,7 @@ supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
 cost_multiplier: 0.0001
-status: active
+status: draft
 lm_link_pool: "LM-Link-Mesh"   # 三机经 LM Studio LM Link 互联为同一模型池(43模型), 各端点等价; 计算在线数时勿重复计
 description: "Mac Mini M4 上的 LM Studio — via Tailscale"
 
@@ -21,3 +21,6 @@ state_history:
   - state: active
     timestamp: '2026-08-10T12:45:00Z'
     reason: default_disable_thinking_for_fallback_latency
+  - state: draft
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '退役(算力中枢收编): 端点 100.99.210.78:1234 属已迁走的旧家庭 Studio 池, 当前 tailnet 无此节点; 现网 splash 服务在 unit-mac-01/02 的 8001/8002(见 ENG-SPLASH-UM01/UM02), LM Link 目录可见但按需加载不可承诺算力'

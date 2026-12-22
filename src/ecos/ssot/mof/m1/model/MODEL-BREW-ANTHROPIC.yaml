@@ -3,7 +3,7 @@ status: active
 engine_ref: ENG-ANTHROPIC-CLOUD
 model_driven_refs:
   source: brew+cc-switch
-  synced_at: '2026-12-13T22:01:28Z'
+  synced_at: '2026-12-20T22:01:24Z'
 governance:
   owner: aetherforge-gateway
   steward: m1-sync

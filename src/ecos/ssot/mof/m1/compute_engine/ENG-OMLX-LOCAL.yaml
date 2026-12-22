@@ -13,7 +13,7 @@ request_defaults:
     enable_thinking: false
   thinking_budget: 0
 cost_multiplier: 0.0001
-status: active
+status: draft
 description: >-
   omlxc UDS/API 提供本地物理 placement、容量准入与执行；AetherForge 保持逻辑模型、
   认证和唯一公共数据面 bos://compute/aetherforge/infer。默认关闭 thinking。
@@ -49,3 +49,6 @@ state_history:
     reason: >-
       repoint_physical_placement_to_omlxc_uds_api — 本地 placement 与执行由 omlxc
       Unix Socket API 提供；AetherForge 只保留逻辑与公共数据面职责。
+  - state: draft
+    timestamp: '2026-12-21T21:30:00Z'
+    reason: '退役(算力中枢收编): omlxcd unix socket(~/.config/omlxc/omlxcd.sock)不存在, 网关 4000 全部别名 503; 且 omlxc daemon 有 Tailscale OFFLINE 崩溃史(fleet-ops 台账)。本地推理改由常驻引擎层(splash/ollama)承接, 见 ENG-SPLASH-* 与 ENG-OLLAMA-UM03'

@@ -1,0 +1,25 @@
+id: ENG-SPLASH-UM01-MOE
+type: ComputeEngine
+node_ref: NODE-UNIT-MAC-01
+engine_type: splash_server
+base_url: "http://100.85.78.34:8001/v1"
+supported_protocols: ["openai"]
+request_defaults:
+  reasoning_effort: none
+  cost_multiplier: 0.0001
+status: active
+resident:
+  models:
+    - model_id: "Qwen3.6-35B-A3B-Splash"
+      context: 32768
+  note: "splash serve-native 常驻进程(--idle-release off); 声明仅用于审计对表"
+description: "unit-mac-01 splash 8001 — 35B MoE 档(常驻)"
+
+model_driven_refs:
+  source_file: projects/ecos/src/ecos/ssot/mof/m1/
+  source: "omlx-smart-gateway /gateway/status 实测端点表 2026-12-21"
+
+state_history:
+  - state: active
+    timestamp: '2026-12-22T08:40:00Z'
+    reason: '算力中枢: 按 MoE/dense 双档拆分引擎(每档一个端口), 27B 档在 8002'
