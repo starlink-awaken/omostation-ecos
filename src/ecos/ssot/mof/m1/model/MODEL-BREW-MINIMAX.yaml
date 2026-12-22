@@ -2,7 +2,7 @@ type: ModelDefinition
 status: active
 engine_ref: ENG-CC-SWITCH
 model_driven_refs:
-  source: brew+cc-switch
+  source: magpie
   synced_at: '2026-12-20T22:01:38Z'
 governance:
   owner: aetherforge-gateway

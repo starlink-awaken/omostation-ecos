@@ -2,12 +2,12 @@ id: ENG-ANTHROPIC-CLOUD
 type: ComputeEngine
 node_ref: NODE-CLOUD
 engine_type: cloud_api
-base_url: "http://127.0.0.1:15721/v1"
+base_url: "http://127.0.0.1:3425/v1"
 supported_protocols: ["anthropic"]
-auth_source: cc-switch
+auth_source: magpie
 cost_multiplier: 1.0
 status: active
-description: "Claude 系列 — 通过 cc-switch 本地代理 + 智谱中转"
+description: "Claude 系列 — 由 AetherForge 管理凭据，配额由 Magpie 投影"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/

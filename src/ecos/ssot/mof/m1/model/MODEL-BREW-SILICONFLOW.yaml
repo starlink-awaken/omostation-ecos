@@ -2,7 +2,7 @@ type: ModelDefinition
 status: active
 engine_ref: ENG-SILICONFLOW-CLOUD
 governance:
-  owner: cc-switch
+  owner: aetherforge-gateway
   steward: aetherforge-credentials
 models:
 - model_id: Qwen/Qwen2.5-7B-Instruct
