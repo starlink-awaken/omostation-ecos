@@ -7,7 +7,7 @@ supported_protocols: ["openai"]
 request_defaults:
   reasoning_effort: none
   cost_multiplier: 0.0001
-status: standby
+status: draft
 description: "home-mac-01 的 Ollama — 跨站(家↔单位)35s 冷启, 仅灾难兜底, 不进常规路由"
 
 model_driven_refs:
@@ -18,3 +18,6 @@ state_history:
   - state: standby
     timestamp: '2026-12-21T21:30:00Z'
     reason: '算力中枢收编: 跨站延迟不适合常规路由, 登记为灾难兜底档'
+  - state: draft
+    timestamp: '2026-12-22T13:15:00Z'
+    reason: '对齐 ComputeEngine M2 stateMachine 合法状态集合 (active/draft)，非激活兜底档统一用 draft'
