@@ -7,7 +7,7 @@ base_url: "https://api.minimaxi.com/v1"
 supported_protocols: ["openai"]
 cost_multiplier: 1.0
 status: active
-description: "MiniMax 云端推理 (MiniMax-M2/M2.1) · API key 从 cc-switch 同步"
+description: "MiniMax 云端推理 (MiniMax-M2/M2.1) · 凭据由 AetherForge 管理，配额由 Magpie 投影"
 
 model_driven_refs:
   source_file: projects/ecos/src/ecos/ssot/mof/m1/

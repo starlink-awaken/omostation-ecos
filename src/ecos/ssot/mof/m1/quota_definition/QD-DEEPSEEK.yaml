@@ -5,8 +5,7 @@ status: active
 provider: deepseek
 quota_model: prepaid
 unit: CNY
-source: codexbar
-check_command: codexbar usage --provider deepseek --format json
+source: magpie
 refresh_interval: 300
 cost_per_1k_input: 0.0005
 cost_per_1k_output: 0.0015

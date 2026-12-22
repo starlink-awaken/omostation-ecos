@@ -2,7 +2,7 @@ type: ModelDefinition
 status: active
 engine_ref: ENG-KIMI-CLOUD
 model_driven_refs:
-  source: brew+cc-switch
+  source: magpie
   synced_at: '2026-07-14T08:42:39Z'
 governance:
   owner: aetherforge-gateway
