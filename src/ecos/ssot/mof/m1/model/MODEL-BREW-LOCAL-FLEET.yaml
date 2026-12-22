@@ -9,7 +9,8 @@ models:
 # ── 35B MoE 档 (um02:8001, splash 常驻) ──
 - model_id: qwen4-35b-a3b-splash
   display_name: "Qwen3.6-35B-A3B-Splash (um02, MoE 档)"
-  engine_ref: ENG-SPLASH-UM02
+  engine_ref: ENG-SPLASH-UM02-MOE
+  physical_id: "Qwen3.6-35B-A3B-Splash"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 32768
@@ -22,7 +23,8 @@ models:
 # ── 27B dense 档 (um02:8002, splash 常驻) ──
 - model_id: qwen3.8-27b-splash
   display_name: "Qwen3.8-27B-Splash (um02, dense 档)"
-  engine_ref: ENG-SPLASH-UM02
+  engine_ref: ENG-SPLASH-UM02-DENSE
+  physical_id: "Qwen3.8-27B-Splash"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 32768
@@ -35,7 +37,8 @@ models:
 # ── um01 同款双档 (splash 常驻) ──
 - model_id: qwen4-35b-a3b-splash-um01
   display_name: "Qwen3.6-35B-A3B-Splash (um01, MoE 档)"
-  engine_ref: ENG-SPLASH-UM01
+  engine_ref: ENG-SPLASH-UM01-MOE
+  physical_id: "Qwen3.6-35B-A3B-Splash"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 32768
@@ -47,7 +50,8 @@ models:
     nodes: [unit-mac-01]
 - model_id: qwen3.8-27b-splash-um01
   display_name: "Qwen3.8-27B-Splash (um01, dense 档)"
-  engine_ref: ENG-SPLASH-UM01
+  engine_ref: ENG-SPLASH-UM01-DENSE
+  physical_id: "Qwen3.8-27B-Splash"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 32768
@@ -60,6 +64,7 @@ models:
 # ── 本机 MBP 常驻 (1M 上下文) ──
 - model_id: qwen4-35b-a3b-splash-local
   display_name: "qwen4-35b-a3b-splash (MBP, 1M ctx)"
+  physical_id: "qwen4-35b-a3b-splash"
   weights_aggregate_sha256: "08ebbed722a726892cf236c25c1b92b75f693dd86b666bf28164291b7c95907e"
   engine_ref: ENG-LMSTUDIO-MACBOOKPRO
   cost_per_1k_input: 0.0
@@ -75,6 +80,7 @@ models:
 - model_id: gpt-oss-20b
   display_name: "gpt-oss:20b (um03 ollama)"
   engine_ref: ENG-OLLAMA-UM03
+  physical_id: "gpt-oss:20b"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 8192
@@ -87,6 +93,7 @@ models:
 - model_id: bge-m3-embedding
   display_name: "bge-m3 (um03 ollama, 1024 维)"
   engine_ref: ENG-OLLAMA-UM03
+  physical_id: "bge-m3:latest"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 8192
@@ -101,6 +108,7 @@ models:
 - model_id: cluster-default
   display_name: "集群兜底 default (18080 跨节点容灾+视觉转CUDA)"
   engine_ref: ENG-SPLASH-CLUSTER
+  physical_id: "default"
   cost_per_1k_input: 0.0
   cost_per_1k_output: 0.0
   context_window: 32768
