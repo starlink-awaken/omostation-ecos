@@ -14,7 +14,7 @@ venv/
 .venv.bak/
 
 # ── uv ──
-uv.lock
+# uv.lock 跟踪入库（CI 与 Dependabot 依赖锁文件保证可重现构建）
 
 # ── IDE ──
 .idea/
