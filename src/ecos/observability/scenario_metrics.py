@@ -9,9 +9,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from pathlib import Path
+from ecos.observability.metrics import _resolve_workspace_root
 
-SCENE_DIR = Path(__file__).resolve().parents[5] / "docs" / "scene-cards"
+SCENE_DIR = _resolve_workspace_root() / "docs" / "scene-cards"
 
 
 def scan_scene_cards() -> list[dict]:
@@ -19,9 +19,10 @@ def scan_scene_cards() -> list[dict]:
     import yaml
 
     scenes = []
-    if not SCENE_DIR.exists():
+    scene_dir = _resolve_workspace_root() / "docs" / "scene-cards"
+    if not scene_dir.exists():
         return scenes
-    for f in sorted(SCENE_DIR.glob("*.yaml")):
+    for f in sorted(scene_dir.glob("*.yaml")):
         try:
             text = f.read_text()
             # parse frontmatter
