@@ -10,12 +10,34 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[5]  # projects/ecos/src/ecos/observability → Workspace
-ECOS = REPO / "projects" / "ecos"
+def _resolve_ecos_root() -> Path:
+    """解析 eCOS 根目录：优先 ECOS_HOME 环境变量，默认取当前包源码所在仓库根。"""
+    env = os.environ.get("ECOS_HOME", "").strip()
+    if env:
+        return Path(env).expanduser().resolve()
+    return Path(__file__).resolve().parents[3]
+
+
+def _resolve_workspace_root() -> Path:
+    """解析 Workspace 根：优先 WORKSPACE_ROOT，标准 <ws>/projects/ecos 布局自动推导，否则回落 ecos 根。"""
+    env = os.environ.get("WORKSPACE_ROOT", "").strip()
+    if env:
+        return Path(env).expanduser().resolve()
+    ecos_root = _resolve_ecos_root()
+    candidate = ecos_root.parent.parent
+    if candidate / "projects" / ecos_root.name == ecos_root:
+        return candidate
+    return ecos_root
+
+
+# 模块常量仅作兼容导出；内部读写一律在调用时刻解析，避免 import 时冻结环境变量
+ECOS = _resolve_ecos_root()
+REPO = _resolve_workspace_root()
 # 观测数据写入 ecos 自身缓存目录, 避免直接污染 .omo/ 状态平面 (gatekeeper 规则)
 METRICS_DIR = ECOS / ".ecos-cache" / "metrics"
 TRACE_DIR = ECOS / ".ecos-cache" / "traces"
@@ -29,12 +51,13 @@ def metrics() -> dict:
     """采集汇总指标."""
     now = _now()
 
+    ecos_dir = _resolve_ecos_root()
     # 工具统计
-    tools_dir = ECOS / "src" / "ecos" / "ssot" / "tools"
+    tools_dir = ecos_dir / "src" / "ecos" / "ssot" / "tools"
     total_tools = len(list(tools_dir.glob("*.py"))) if tools_dir.exists() else 0
 
     # 约束统计
-    constraints_file = ECOS / "src" / "ecos" / "ssot" / "registry" / "L0-constraints.yaml"
+    constraints_file = ecos_dir / "src" / "ecos" / "ssot" / "registry" / "L0-constraints.yaml"
     total_constraints = 0
     if constraints_file.exists():
         import yaml
@@ -43,7 +66,7 @@ def metrics() -> dict:
         total_constraints = len(data.get("constraints", []))
 
     # M1 实例统计
-    m1_dir = ECOS / "src" / "ecos" / "ssot" / "mof" / "m1"
+    m1_dir = ecos_dir / "src" / "ecos" / "ssot" / "mof" / "m1"
     total_m1 = 0
     active_m1 = 0
     if m1_dir.exists():
@@ -60,7 +83,7 @@ def metrics() -> dict:
                 continue
 
     # 场景统计
-    scene_dir = REPO / "docs" / "scene-cards"
+    scene_dir = _resolve_workspace_root() / "docs" / "scene-cards"
     total_scenes = 0
     active_scenes = 0
     if scene_dir.exists():
@@ -136,9 +159,10 @@ def trace(stage: str, data: dict | None = None) -> str:
     }
 
     # 写入 trace 文件
-    TRACE_DIR.mkdir(parents=True, exist_ok=True)
+    trace_dir = _resolve_ecos_root() / ".ecos-cache" / "traces"
+    trace_dir.mkdir(parents=True, exist_ok=True)
     date_str = datetime.now().strftime("%Y-%m-%d")
-    trace_file = TRACE_DIR / f"{date_str}.jsonl"
+    trace_file = trace_dir / f"{date_str}.jsonl"
 
     with open(trace_file, "a") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -149,9 +173,10 @@ def trace(stage: str, data: dict | None = None) -> str:
 def get_trace(trace_id: str) -> list[dict]:
     """获取完整追踪链."""
     events = []
-    if not TRACE_DIR.exists():
+    trace_dir = _resolve_ecos_root() / ".ecos-cache" / "traces"
+    if not trace_dir.exists():
         return events
-    for f in sorted(TRACE_DIR.glob("*.jsonl")):
+    for f in sorted(trace_dir.glob("*.jsonl")):
         for line in f.read_text().splitlines():
             try:
                 entry = json.loads(line)

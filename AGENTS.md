@@ -55,6 +55,7 @@ Do not copy volatile facts such as test counts, tool counts, service counts, por
 - `M1/M2/M3 节点数量以 ssot/mof 实际文件为准。`
 - 新增约束要落注册表、工具和验证链，不能只改文档。
 - `uv.lock` 跟踪入库，升级依赖后须连同 `uv.lock` 一起提交，并在提交前清理工作区无关改动。
+- `observability` 指标与 trace 路径支持 `ECOS_HOME`、`WORKSPACE_ROOT` 环境变量覆盖；独立克隆或 worktree 下默认锚定当前 ecos 检出根，不写仓外目录。
 
 ## Verification
 
