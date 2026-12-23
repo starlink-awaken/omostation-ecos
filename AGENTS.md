@@ -50,6 +50,8 @@ Do not copy volatile facts such as test counts, tool counts, service counts, por
 
 ## Gotchas
 
+- Dependabot 语言依赖分组仅含 minor/patch（`update-types`），跨大版本单独开 PR；`groups` 配 `patterns: ["*"]` 会绕过 `ignore` 的 semver-major 限制。
+
 - `M1/M2/M3 节点数量以 ssot/mof 实际文件为准。`
 - 新增约束要落注册表、工具和验证链，不能只改文档。
 - `uv.lock` 跟踪入库，升级依赖后须连同 `uv.lock` 一起提交，并在提交前清理工作区无关改动。
