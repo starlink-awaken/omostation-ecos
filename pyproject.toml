@@ -16,7 +16,7 @@ dependencies = [
     "requests>=2.34.2",
     "pydantic>=2.14.4",
     "httpx>=0.29.0",
-    "fastmcp>=4.2.10",
+    "fastmcp>=4.2.11",
 ]
 
 [project.optional-dependencies]
